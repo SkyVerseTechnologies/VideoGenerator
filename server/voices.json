@@ -1,0 +1,37 @@
+{
+  "default": {
+    "voiceId": "voice_74080a81-5951-4b5f-972b-72b4064d116a",
+    "name": "Mohan",
+    "status": "READY",
+    "type": "gemini-replicated",
+    "createdAt": "2026-10-30T19:26:57.000Z"
+  },
+  "voice_74080a81-5951-4b5f-972b-72b4064d116a": {
+    "voiceId": "voice_74080a81-5951-4b5f-972b-72b4064d116a",
+    "name": "Mohan",
+    "status": "READY",
+    "type": "gemini-replicated",
+    "createdAt": "2026-10-30T19:26:57.000Z"
+  },
+  "voice_ba44fa83-3b8d-4315-8f9c-b0810980767c": {
+    "voiceId": "voice_ba44fa83-3b8d-4315-8f9c-b0810980767c",
+    "name": "muthu",
+    "status": "READY",
+    "type": "gemini-replicated",
+    "createdAt": "2026-11-21T12:00:00.000Z"
+  },
+  "voice_3ea5d5e1-f787-4015-adcf-b79abaf78ba8": {
+    "voiceId": "voice_3ea5d5e1-f787-4015-adcf-b79abaf78ba8",
+    "name": "yeswanth",
+    "status": "READY",
+    "type": "gemini-replicated",
+    "createdAt": "2026-11-21T12:00:00.000Z"
+  },
+  "voice_41cfbdb8-8598-4862-b6c6-a887bfc28965": {
+    "voiceId": "voice_41cfbdb8-8598-4862-b6c6-a887bfc28965",
+    "name": "My Replicated Voice",
+    "status": "READY",
+    "type": "gemini-replicated",
+    "createdAt": "2026-10-30T18:00:00.000Z"
+  }
+}
