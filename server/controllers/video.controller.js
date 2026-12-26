@@ -39,7 +39,7 @@ const cleanJsonString = (str) => {
 
 const generateVideo = async (req, res) => {
   try {
-    const { text, format, languages, voiceId } = req.body;
+    const { text, format, languages, voiceId, courseId, syllabusItemId } = req.body;
     const backgroundPath = req.file ? req.file.path : null;
     let selectedLanguages = null;
     if (languages) {
@@ -61,7 +61,9 @@ const generateVideo = async (req, res) => {
       text,
       format,
       voiceId,
-      selectedLanguages
+      selectedLanguages,
+      courseId: courseId || null,
+      syllabusItemId: syllabusItemId || null
     };
 
     // Save job state to storage with queued status and request payload

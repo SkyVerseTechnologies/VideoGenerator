@@ -5,6 +5,7 @@ const audioService = require('../services/audio.service');
 const ffmpegService = require('../services/ffmpeg.service');
 const teachingEngine = require('../services/teachingEngine.service');
 const storageService = require('../services/storage.service');
+const lessonPersistence = require('../services/lessonPersistence.service');
 const pythonExecutionService = require('../services/pythonExecution.service');
 
 // Robust JSON extraction (same as video.controller.js)
@@ -39,7 +40,9 @@ const generateOneShot = async (req, res) => {
       durationMinutes = 5,
       languages,
       voiceId,
-      isDemoClass
+      isDemoClass,
+      courseId = null,
+      syllabusItemId = null
     } = req.body;
 
     if (!topic) {
@@ -424,6 +427,16 @@ const generateOneShot = async (req, res) => {
 
     console.log(`[ONE-SHOT] ✅ Complete! Video ID: ${uniqueId}`);
 
+    const dbPersistence = await lessonPersistence.persistCompletedVideoJob({
+      courseId,
+      syllabusItemId,
+      jobId: uniqueId,
+      language: 'en',
+      slides,
+      videoGcsUrl: videos.en.url,
+      englishDurations,
+    });
+
     res.status(200).json({
       success: true,
       status,
@@ -433,6 +446,7 @@ const generateOneShot = async (req, res) => {
         videoUrl: videos.en.url,
         videoObject: videos.en.objectName || `videos/${uniqueId}/english.mp4`,
         id: uniqueId,
+        ...(dbPersistence.lessonId ? { lessonId: dbPersistence.lessonId } : {}),
         videos
       }
     });
