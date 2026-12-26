@@ -37,6 +37,7 @@ if (process.env.GOOGLE_CREDENTIALS_JSON && (!process.env.GOOGLE_APPLICATION_CRED
 const audioService = require('../services/audio.service');
 const ffmpegService = require('../services/ffmpeg.service');
 const storageService = require('../services/storage.service');
+const lessonPersistence = require('../services/lessonPersistence.service');
 const imageGenService = require('../services/imageGeneration.service');
 const rendererFactory = require('../renderer/rendererFactory');
 const translationService = require('../services/translation.service');
@@ -142,7 +143,7 @@ async function main() {
 
   // Retrieve input parameters from job record payload
   const requestData = jobRecord.requestPayload || jobRecord.data || {};
-  const { text, voiceId, selectedLanguages } = requestData;
+  const { text, voiceId, selectedLanguages, courseId, syllabusItemId } = requestData;
 
   if (!text) {
     console.error(`[VideoJob] ERROR: No text/script found in job request record ${jobId}`);
@@ -740,6 +741,16 @@ async function main() {
     const totalJobSec = ((Date.now() - jobStartTime) / 1000).toFixed(1);
     console.log(`[PERF] Total job duration: ${totalJobSec}s`);
 
+    const dbPersistence = await lessonPersistence.persistCompletedVideoJob({
+      courseId,
+      syllabusItemId,
+      jobId,
+      language: 'en',
+      slides,
+      videoGcsUrl: videos.en.url,
+      englishDurations,
+    });
+
     await storageService.saveJob(jobId, {
       status: 'completed',
       progress: 100,
@@ -749,6 +760,7 @@ async function main() {
         videoUrl: videos.en.url,
         videoObject: videos.en.objectName || `videos/${jobId}/english.mp4`,
         id: jobId,
+        ...(dbPersistence.lessonId ? { lessonId: dbPersistence.lessonId } : {}),
         videos
       }
     });

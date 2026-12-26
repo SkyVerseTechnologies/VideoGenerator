@@ -61,11 +61,13 @@ app.use('/output', express.static(path.join(__dirname, 'output'), {
 const videoRoutes = require('./routes/video.routes');
 const voiceRoutes = require('./routes/voice.routes');
 const generateRoutes = require('./routes/generate.routes');
+const databaseRoutes = require('./routes/database.routes');
 
 app.use('/api/videos', videoRoutes);
 app.use('/api/voice', voiceRoutes);
 app.use('/api', voiceRoutes);
 app.use('/api/generate', generateRoutes);
+app.use('/api/db', databaseRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {
