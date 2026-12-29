@@ -1,9 +1,18 @@
 const defaultDb = require('./database.service');
+const defaultRagIngestion = require('./ragIngestion.service');
 
 let db = defaultDb;
+let ragIngestion = defaultRagIngestion;
 
 function setDatabaseService(customDb) {
   db = customDb || defaultDb;
+  if (typeof defaultRagIngestion.setDatabaseService === 'function') {
+    defaultRagIngestion.setDatabaseService(customDb);
+  }
+}
+
+function setRagIngestionService(customRag) {
+  ragIngestion = customRag || defaultRagIngestion;
 }
 
 function isDatabaseConfigured() {
@@ -49,19 +58,41 @@ function extractGeneratedImages(slides = [], defaultModel = null) {
   return images;
 }
 
+async function resolveLessonOrder({ courseId, syllabusItemId, lessonOrder, logger }) {
+  if (Number.isInteger(lessonOrder)) {
+    return lessonOrder;
+  }
+  if (!syllabusItemId || typeof db.getCourseSyllabus !== 'function') {
+    return null;
+  }
+  try {
+    const syllabusItems = await db.getCourseSyllabus(courseId);
+    const match = Array.isArray(syllabusItems)
+      ? syllabusItems.find((item) => item && String(item.id) === String(syllabusItemId))
+      : null;
+    return match && Number.isInteger(match.sequence_order) ? match.sequence_order : null;
+  } catch (err) {
+    logger.warn(`[LessonPersistence] Could not resolve lessonOrder for syllabusItem ${syllabusItemId}: ${err.message}`);
+    return null;
+  }
+}
+
 /**
- * Safely persists a completed video lesson and its generated scene images to PostgreSQL.
- * Non-blocking by design: skips when DATABASE_URL or courseId is absent, and catches DB errors
+ * Safely persists a completed video lesson, its generated scene images, and its RAG chunks to PostgreSQL.
+ * Non-blocking by design: skips when DATABASE_URL or courseId is absent, and catches DB/RAG errors
  * so existing GCS video generation flows never fail due to database availability.
  */
 async function persistCompletedVideoJob({
   courseId = null,
   syllabusItemId = null,
+  lessonOrder = null,
   jobId,
   language = 'en',
   slides = [],
   videoGcsUrl = null,
   englishDurations = [],
+  autoIngestRag = true,
+  embedFn = null,
   logger = console,
 }) {
   if (!isDatabaseConfigured()) {
@@ -107,14 +138,40 @@ async function persistCompletedVideoJob({
       }
     }
 
+    let savedRagChunksCount = 0;
+    if (autoIngestRag && Array.isArray(slides) && slides.length > 0 && typeof ragIngestion.ingestLessonChunks === 'function') {
+      try {
+        const resolvedOrder = await resolveLessonOrder({
+          courseId,
+          syllabusItemId,
+          lessonOrder,
+          logger,
+        });
+
+        const ragResult = await ragIngestion.ingestLessonChunks({
+          courseId,
+          lessonId: lesson.id,
+          lessonOrder: resolvedOrder,
+          input: { id: jobId, slides },
+          sourceName: `job:${jobId}`,
+          embedFn,
+          logger,
+        });
+        savedRagChunksCount = ragResult.savedCount || 0;
+      } catch (ragErr) {
+        logger.warn(`[LessonPersistence] Failed to ingest RAG chunks for job ${jobId}: ${ragErr.message}`);
+      }
+    }
+
     logger.log(
-      `[LessonPersistence] Saved lesson ${lesson.id} (job ${jobId}) and ${savedImagesCount}/${images.length} generated image(s) to PostgreSQL.`
+      `[LessonPersistence] Saved lesson ${lesson.id} (job ${jobId}), ${savedImagesCount}/${images.length} image(s), and ${savedRagChunksCount} RAG chunk(s) to PostgreSQL.`
     );
 
     return {
       persisted: true,
       lessonId: lesson.id,
       savedImagesCount,
+      savedRagChunksCount,
     };
   } catch (err) {
     logger.warn(`[LessonPersistence] Skipping DB persistence for job ${jobId}: ${err.message}`);
@@ -128,6 +185,7 @@ async function persistCompletedVideoJob({
 
 module.exports = {
   setDatabaseService,
+  setRagIngestionService,
   isDatabaseConfigured,
   computeDurationSeconds,
   extractGeneratedImages,
