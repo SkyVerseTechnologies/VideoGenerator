@@ -33,6 +33,12 @@ if (!process.env.GOOGLE_CLOUD_PROJECT) {
   require('dotenv').config();
 }
 
+const {
+  generateCoverageChecklist,
+  validateCoverage,
+  repairCoverage
+} = require("./topicCoverage.service");
+
 // Spoken speech rate: ~135 words per minute for clear educational pacing
 const WORDS_PER_MINUTE = 135;
 
@@ -2840,6 +2846,23 @@ async function generateTeachingScript({ topic, subTopic, durationMinutes = 5, is
   
   const candidateModels = [...new Set([primaryModel, ...envFallbacks])].filter(m => m !== 'gemini-2.0-flash-001');
 
+  // Generate dynamic topic coverage checklist
+  const coverageChecklist =
+    await generateCoverageChecklist(
+      client,
+      primaryModel,
+      cleanTopic,
+      rawSubTopic,
+      domain,
+      plan.mins
+    );
+
+  console.log(
+    "[TopicCoverage] Required subtopics:",
+    coverageChecklist
+  );
+
+  
   const defaultTimeoutMs = 180000;
   const timeoutMs = process.env.GEMINI_SCRIPT_TIMEOUT_MS 
     ? parseInt(process.env.GEMINI_SCRIPT_TIMEOUT_MS, 10) 
@@ -3219,7 +3242,24 @@ async function generateTeachingScript({ topic, subTopic, durationMinutes = 5, is
     const syllabus = createBatchSyllabus(cleanTopic, userSubtopics, plan.sceneCount, plan.avgWordsPerScene, domain, detectedDemo);
     const prompt = buildBatchPrompt(cleanTopic, syllabus, plan.sceneCount, plan.mins, domain, detectedDemo);
     console.log(`[TeachingEngine] Generating ${syllabus.length} scenes in single prompt for ${plan.mins}m lesson...`);
-    const rawText = await callModelWithRetry(prompt);
+    const coveragePrompt = `
+      ${prompt}
+
+      MANDATORY TOPIC COVERAGE:
+
+      ${JSON.stringify(coverageChecklist, null, 2)}
+
+      Ensure every required subtopic is adequately
+      explained across the generated teaching scenes.
+
+      Do not merely mention the subtopic.
+      Include meaningful explanations and suitable
+      examples wherever appropriate.
+      `;
+
+    const rawText = await callModelWithRetry(
+      coveragePrompt
+    );
     const parsed = parseSlideJson(rawText);
     rawSlides = Array.isArray(parsed) ? parsed : (parsed.scenes || []);
   } else {
@@ -3241,7 +3281,21 @@ async function generateTeachingScript({ topic, subTopic, durationMinutes = 5, is
 
       const batchPrompt = buildBatchPrompt(cleanTopic, batchSyllabus, plan.sceneCount, plan.mins, domain, detectedDemo);
       try {
-        const rawText = await callModelWithRetry(batchPrompt);
+        const coveragePrompt = `
+          ${batchPrompt}
+
+          Overall lesson coverage checklist:
+          ${JSON.stringify(coverageChecklist, null, 2)}
+
+          Follow the assigned batch syllabus.
+          Cover the relevant required subtopics in
+          this batch without unnecessarily repeating
+          content from other batches.
+          `;
+
+        const rawText = await callModelWithRetry(
+          coveragePrompt
+        );
         const parsed = parseSlideJson(rawText);
         const batchSlides = Array.isArray(parsed) ? parsed : (parsed.scenes || []);
         console.log(`[TeachingEngine] Batch ${bIdx + 1} successfully generated ${batchSlides.length} scenes.`);
@@ -3257,7 +3311,23 @@ async function generateTeachingScript({ topic, subTopic, durationMinutes = 5, is
   }
 
   // Validate and post-process
-  const processedSlides = postProcessSlides(rawSlides, plan, domain, cleanTopic, rawSubTopic, detectedDemo);
+  let processedSlides = postProcessSlides(
+    rawSlides,
+    plan,
+    domain,
+    cleanTopic,
+    rawSubTopic,
+    detectedDemo
+  );
+
+  // Automatically repair incomplete topic coverage
+  processedSlides = await repairCoverage(
+    client,
+    primaryModel,
+    coverageChecklist,
+    processedSlides,
+    3
+  );
   const formattedJsonText = JSON.stringify(processedSlides, null, 2);
 
   console.log(`[TeachingEngine] Successfully generated ${processedSlides.length} educational scenes for "${cleanTopic}" (DemoMode=${detectedDemo}, Duration: ${plan.mins}m).`);
