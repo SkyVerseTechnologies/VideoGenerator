@@ -156,13 +156,13 @@ const VERIFIED_KNOWLEDGE_BASE = [
     year: '2017',
     personOrEntity: 'Film: "Vikram Vedha" (Directors: Pushkar–Gayathri)',
     technicalConcept: 'Boolean Conditions, Mutually Exclusive Branching & Control Flow',
-    factualSummary: 'In the film Vikram Vedha, gangster Vedha corners police officer Vikram with a real moral dilemma where Vikram has two clear options: Option 1 is shoot the innocent brother to catch the villain, or Option 2 is let the villain escape to save the innocent brother. Vikram must evaluate the condition: if he decides to save the brother, he executes Option 2; else, he executes Option 1. Both options are mutually exclusive and can never happen at the same time!',
-    teachingConnection: 'This is the exact mental model of an if-else statement in programming: you evaluate a condition. If the condition is true, execute the first code block; else, execute the second code block. Just like Vikram\'s choice, only one path can ever run!',
+    factualSummary: 'In the film Vikram Vedha, the police officer Vikram and the gangster Vedha engage in conversations involving moral questions and difficult decisions. These situations can be used as a broad analogy for evaluating conditions and considering different outcomes. Describe only a specific scene when its details are accurately known.',
+    teachingConnection: 'This can help students understand conditional branching in programming. An if-else statement evaluates a condition and selects the corresponding block of code. The movie situation is only an analogy; do not claim that a particular scene follows an exact if-else structure.',
     takeaway: 'An if-else construct guarantees clear, mutually exclusive decision logic—ensure your condition evaluates cleanly to true or false without unhandled edge cases.',
     isFictional: true,
     isIndian: true,
     sourceVerification: 'YNOT Studios (2017) "Vikram Vedha" - Cited strictly as a conceptual pedagogical analogy.',
-    visualLayout: 'Educational decision-tree diagram: on the left, Vikram facing Vedha\'s moral riddle; in the middle, a diamond boolean condition decision node evaluating to True or False; on the right, two mutually exclusive execution paths: Option A (If-Block) and Option B (Else-Block). Clean modern vector layout.',
+    visualLayout: 'Educational conditional branching diagram: a boolean condition represented by a decision diamond, followed by True and False execution paths. Use a clean programming flowchart without depicting an invented movie scene.',
     scoring: { technicalRelevance: 100, educationalValue: 95, accuracyVerifiability: 95, studentEngagement: 100 }
   },
   {
@@ -172,29 +172,29 @@ const VERIFIED_KNOWLEDGE_BASE = [
     year: '2021',
     personOrEntity: 'Film: "Maanaadu" (Director: Venkat Prabhu)',
     technicalConcept: 'Loop Iteration, State Evolution & Loop Termination Conditions',
-    factualSummary: 'In the film Maanaadu, the protagonist Abdul Khaliq is trapped in a relentless time loop where he repeatedly wakes up on a flight to Coimbatore. Every time he dies or fails to stop the assassination, the execution sequence resets to the initial state. The loop only terminates when he discovers the exact exit condition and successfully executes the break sequence.',
-    teachingConnection: 'The perfect visual analogy for while-loops and for-loops in programming: a code block repeats continuously as long as the loop condition remains true. If you forget to update state or fail to provide a valid break condition, the program is trapped in an infinite loop, exactly like a time loop in cinema.',
+    factualSummary: 'In the film Maanaadu, the protagonist Abdul Khaliq experiences a repeating-day situation. Events repeat, allowing him to experience similar situations more than once. This fictional time-loop scenario can be used to introduce the idea of repetition in programming.',
+    teachingConnection: 'This provides an analogy for loop iteration in programming. A loop executes a block of code repeatedly while its condition allows it to continue. Students should understand that a programming loop also needs an appropriate termination condition to avoid an infinite loop.',
     takeaway: 'Every loop must have a guaranteed termination condition and state update to prevent runaway infinite execution.',
     isFictional: true,
     isIndian: true,
     sourceVerification: 'V House Productions (2021) "Maanaadu" - Cited strictly as a conceptual pedagogical analogy.',
-    visualLayout: 'Educational loop cycle diagram: a circular execution track showing Step 1 -> Step 2 -> Step 3 returning to the top condition check, with a prominent break arrow leading to "Loop Terminated (Success)". Clean vector cards with iteration counter.',
+    visualLayout: 'Educational loop cycle diagram: show initialization, condition checking, repeated execution, state update, and a termination path. Use a clear iteration counter and a clean programming flowchart without inventing specific movie events.',
     scoring: { technicalRelevance: 100, educationalValue: 95, accuracyVerifiability: 95, studentEngagement: 100 }
   },
   {
     keywords: ['function', 'functions', 'method', 'methods', 'subroutine', 'modularity', 'reusability', 'parameters', 'arguments', 'jailer', 'rajinikanth', 'muthuvel pandian', 'def', 'call', 'procedure'],
     category: CATEGORIES.MOVIE,
-    title: 'Jailer (Tiger Muthuvel Pandian Pre-Configured Snipers as Function Definition & Call)',
+    title: 'Jailer (Modular Functions & Reusable Actions)',
     year: '2023',
     personOrEntity: 'Film: "Jailer" (Director: Nelson Dilipkumar)',
     technicalConcept: 'Function Definition, Parameter Passing, Modularity & Function Invocation',
-    factualSummary: 'In the film Jailer, Tiger Muthuvel Pandian (Rajinikanth) does not shoot the armed attackers himself in that moment. Instead, he sets up a reusable sniper system beforehand with defined coordinates and targets (function definition). When the villains back him into a corner, he simply places a phone call—passing the trigger argument to invoke the pre-configured function instantly.',
-    teachingConnection: 'Vividly illustrates why functions exist in programming: instead of writing messy, repetitive execution logic on the fly, you define a reusable routine once with parameters. Whenever you need that task accomplished, you simply place a call—invoking the function with the right arguments.',
+    factualSummary: 'In the film Jailer, Tiger Muthuvel Pandian is involved in situations where he relies on other people to help carry out tasks. These situations can provide a broad analogy for delegation, but should only be used when the specific scene is accurately understood.',
+    teachingConnection: 'This provides a simple analogy for modular programming. A function groups instructions into a reusable block that can be called whenever a particular task is needed. Delegating a task in a story is similar to calling a function, although the two are not exactly the same.',
     takeaway: 'Write modular, reusable functions with explicit parameters instead of duplicating monolithic code across your program.',
     isFictional: true,
     isIndian: true,
     sourceVerification: 'Sun Pictures (2023) "Jailer" - Cited strictly as a conceptual pedagogical analogy.',
-    visualLayout: 'Educational function architecture diagram: on the left, "Function Definition: triggerSnipers(targetCoordinates)" showing pre-configured logic; in the middle, main program making a single call "triggerSnipers(room_A)"; on the right, instant reusable execution output. Clean vector cards.',
+    visualLayout: 'Educational function diagram: show a main program calling a reusable function, passing an input parameter, executing the function instructions, and receiving a result. Use clean programming blocks without depicting an invented movie scene.',
     scoring: { technicalRelevance: 100, educationalValue: 95, accuracyVerifiability: 95, studentEngagement: 100 }
   },
   {
@@ -248,17 +248,17 @@ const VERIFIED_KNOWLEDGE_BASE = [
   {
     keywords: ['recursion', 'recursive', 'call stack', 'base case', 'divide and conquer', 'enthiran', 'robot', 'chitti'],
     category: CATEGORIES.MOVIE,
-    title: 'Enthiran (Chitti Replicating Formations as Recursive Self-Assembly)',
+    title: 'Enthiran (Robot Clones as a Recursion Analogy)',
     year: '2010',
     personOrEntity: 'Film: "Enthiran" (Director: S. Shankar)',
     technicalConcept: 'Recursive Self-Similarity, Call Stack Decomposition & Base Conditions',
-    factualSummary: 'In the climax of Enthiran, Chitti commands hundreds of identical robotic units to dynamically link and assemble into composite structures—a sphere, a serpent, and a giant titan. Each individual robot executes the same self-similar configuration rules until the desired macroscopic shape is reached.',
-    teachingConnection: 'Provides an intuitive mental model for recursion: large, complex structures are resolved by breaking the problem down into identical, self-similar sub-units that each perform a simple task until a base condition is satisfied.',
+    factualSummary: 'In the film Enthiran, Chitti is shown with the ability to create multiple robot copies that act together in different formations. This fictional scene can provide a visual starting point for discussing repeated and structured operations, but it does not demonstrate actual programming recursion.',
+    teachingConnection: 'This scene can introduce the idea of breaking a complex task into smaller related tasks. In programming, recursion occurs when a function calls itself to solve a smaller version of a problem. Every recursive solution needs a base condition to stop further calls. Do not claim that the movie scene directly demonstrates recursion.',
     takeaway: 'Recursive algorithms solve complex hierarchical problems by delegating work to smaller, self-similar instances of the same function with a verified base case.',
     isFictional: true,
     isIndian: true,
     sourceVerification: 'Sun Pictures (2010) "Enthiran" - Cited strictly as a conceptual pedagogical analogy.',
-    visualLayout: 'Educational recursive hierarchy diagram: showing a master task decomposing into smaller identical robot nodes forming a tree structure, with base cases unwinding at the bottom. Clean vector diagram.',
+    visualLayout: 'Educational recursion diagram: show a recursive function calling itself with a smaller input, followed by a clearly marked base condition and return flow. Use a clean call-stack or recursive hierarchy diagram without presenting the movie scene as actual programming recursion.',
     scoring: { technicalRelevance: 95, educationalValue: 95, accuracyVerifiability: 90, studentEngagement: 100 }
   },
 
@@ -837,10 +837,14 @@ function enrichAndValidateSlide(slide, topic, domain, usedReferencesSet, subTopi
   }
 
   // Case 2: Gemini did not generate a connection, but slide is a dedicated real-world application scene
-  const isTargetScene = slide.teachingStage === 'real_world_application' || 
-                        slide.teachingStage === 'real_world_annotation' ||
-                        slide.sceneType === 'real_world' ||
-                        (slide.realWorldVisual && slide.realWorldVisual.enabled);
+  const isTargetScene =
+  slide.teachingStage !== 'concept_explanation' &&
+  (
+    slide.teachingStage === 'real_world_application' ||
+    slide.teachingStage === 'real_world_annotation' ||
+    slide.sceneType === 'real_world' ||
+    (slide.realWorldVisual && slide.realWorldVisual.enabled)
+  );
 
   if (isTargetScene) {
     const queryContext = `${slide.subheading || ''} ${subTopic}`.trim();
@@ -969,13 +973,21 @@ function ensureCourseConnection(slides, topic, subTopic = '', domain = '') {
   // ── TIER 2: ENRICH REAL-WORLD APPLICATION SLIDES (SLIDE 5 / real_world_application) WITH INCIDENT / PIONEER & IMAGE ──
   let rwSlides = slides.filter(s => (s.teachingStage === 'real_world_application' || s.teachingStage === 'real_world_annotation' || s.sceneType === 'real_world') && !s.isCode && !s.isDiagram && !s.board && s.teachingStage !== 'concept_explanation');
 
-  // If no dedicated real-world slide was found in the syllabus, find an eligible slide
+    // If no dedicated real-world slide exists, find an eligible non-concept slide.
   if (rwSlides.length === 0) {
-    const candidateIdx = slides.findIndex((s, idx) => idx > 1 && idx < slides.length - 1 && !s.isCode && !s.isDiagram && !s.board && s.teachingStage !== 'concept_explanation');
+    const candidateIdx = slides.findIndex((s, idx) =>
+      idx > 1 &&
+      idx < slides.length - 1 &&
+      !s.isCode &&
+      !s.isDiagram &&
+      !s.board &&
+      s.teachingStage !== 'concept_explanation' &&
+      s.teachingStage !== 'introduction' &&
+      s.teachingStage !== 'recap'
+    );
+
     if (candidateIdx !== -1) {
       rwSlides = [slides[candidateIdx]];
-    } else if (slides.length > 0) {
-      rwSlides = [slides[0]];
     }
   }
 
@@ -1027,23 +1039,30 @@ function ensureCourseConnection(slides, topic, subTopic = '', domain = '') {
       const titleSnippet = (candidate.title || '').split(/\s+/).slice(0, 2).join(' ').toLowerCase();
       const personSnippet = (candidate.personOrEntity || '').split(/\s+/).slice(0, 2).join(' ').toLowerCase();
       const narrationLower = (rSlide.narration || '').toLowerCase();
+const hasCandidateReference = Boolean(
+  (titleSnippet && narrationLower.includes(titleSnippet)) ||
+  (personSnippet && narrationLower.includes(personSnippet))
+);
 
-      if (!narrationLower.includes(titleSnippet) && !narrationLower.includes(personSnippet)) {
-        let narrativeAddition = '';
-        if (candidate.category === CATEGORIES.PERSONALITY) {
-          narrativeAddition = `Looking closely at the educational visual on screen, we see how this connects to ${candidate.title}. ${candidate.factualSummary} ${candidate.teachingConnection} For developers, the takeaway is vital: ${candidate.takeaway}`;
-        } else {
-          narrativeAddition = `Looking closely at the architecture diagram on screen, we see how this works in a real-world system: ${candidate.title}. ${candidate.factualSummary} ${candidate.teachingConnection} For students and developers, our core takeaway is: ${candidate.takeaway}`;
-        }
+if (!hasCandidateReference) {
+  let narrativeAddition = '';
 
-        // If original narration talked about an unrelated incident (e.g. Chandrayaan when image is DigiYatra), ensure narration remains 100% cohesive with the on-screen diagram!
-        const hasUnrelatedIncident = /chandrayaan|isro|netflix|wannacry|apollo|ariane|crowdstrike|alphago/i.test(narrationLower) && !new RegExp(titleSnippet, 'i').test(narrationLower);
-        if (hasUnrelatedIncident) {
-          rSlide.narration = `Now, let's see how conditional logic is used in real systems. ` + narrativeAddition;
-        } else {
-          rSlide.narration = (rSlide.narration || '').trim() + ' ' + narrativeAddition;
-        }
-      }
+  if (candidate.category === CATEGORIES.PERSONALITY) {
+    narrativeAddition = `Looking closely at the educational visual on screen, we see how this connects to ${candidate.title}. ${candidate.factualSummary} ${candidate.teachingConnection} For developers, the takeaway is vital: ${candidate.takeaway}`;
+  } else {
+    narrativeAddition = `Looking closely at the architecture diagram on screen, we see how this works in a real-world system: ${candidate.title}. ${candidate.factualSummary} ${candidate.teachingConnection} For students and developers, our core takeaway is: ${candidate.takeaway}`;
+  }
+
+  // Check whether the original narration discusses an unrelated incident.
+  const hasUnrelatedIncident =
+    /chandrayaan|isro|netflix|wannacry|apollo|ariane|crowdstrike|alphago/i.test(narrationLower);
+
+  if (hasUnrelatedIncident) {
+    rSlide.narration = `Now, let's see how ${topic} is used in real-world systems. ` + narrativeAddition;
+  } else {
+    rSlide.narration = (rSlide.narration || '').trim() + ' ' + narrativeAddition;
+  }
+}
 
       // Notepad Bullets: Ensure clean architectural takeaways, NOT narrative story prose
       if (Array.isArray(rSlide.bullets)) {
@@ -1102,38 +1121,42 @@ For each scene, evaluate whether an authoritative connection exists in any of th
 CATEGORY A: REAL-WORLD INCIDENTS (High-Stakes Production Events & Indian Tech Scale)
 - What happened? When (verified year)? Who was involved? What technical concept failed or saved it? Why should students care?
 - Key Examples:
-  * Databases & ACID Transactions: UPI / NPCI Real-Time Distributed Payment Architecture → 14B+ monthly transactions, 2-phase commits across banks without double-spending.
-  * Concurrency & Race Conditions: IRCTC Tatkal 10:00 AM Booking Rush → Millions of concurrent threads competing for seats, requiring row-level database locking and Redis queues.
-  * Fault Tolerance & Exception Handling: ISRO Chandrayaan-3 Autonomous Descent → Failure-based software architecture with autonomous safe-mode recovery when sensors fail.
-  * Scalability & Hash Indexing: Aadhaar (UIDAI) Biometric Engine → 1:N biometric deduplication across 1.4 billion residents using distributed hashing and spatial indexing.
-  * Global Incidents (Iconic only): WannaCry Ransomware (unpatched ports), Ariane 5 (integer overflow), CrowdStrike (Ring 0 vs Ring 3).
+  * Databases & Transactions: UPI / NPCI payment system → Explain how digital payments involve transaction processing, verification, and coordination between participating banks. Avoid claiming a specific internal transaction protocol unless publicly verified.
+  * Concurrency & Race Conditions: IRCTC Tatkal Booking → Explain how many users attempting to book limited seats at the same time creates concurrency challenges. Use publicly documented measures such as anti-bot protection and CDN deployment. Do not invent internal database or queue architecture.
+  * Fault Tolerance & Exception Handling: ISRO Chandrayaan-3 Mission → Explain the importance of reliable software, autonomous control, and handling unexpected situations. Use only publicly documented mission details.
+  * Scalability & Data Management: Aadhaar / UIDAI → Explain the challenges of managing and verifying large-scale identity data. Do not claim specific biometric indexing or hashing techniques without verified evidence.
+  * Global Incidents (Iconic only): WannaCry Ransomware (unpatched vulnerabilities), Ariane 5 (integer overflow), CrowdStrike (faulty software update and system disruption).
+- STRICT RULE: NEVER invent incidents, fake dates, statistics, internal architectures, or company statements!
 - STRICT RULE: NEVER invent incidents, fake dates, statistics, or company statements!
 
 CATEGORY B: FAMOUS PERSONALITIES & PIONEERS (The Human Story)
 - Who is this person? What was their breakthrough? Why did they invent it? What can students learn?
 - Key Examples:
-  * Indian Mathematics & Algorithms: Srinivasa Ramanujan → Modular arithmetic and fast infinite series powering modern cryptography.
-  * C Programming Foundations: Dennis Ritchie (Creating C & Unix at Bell Labs in 1972 with structured control flow).
-  * Computing Foundations: Alan Turing (Universal Turing Machine & Enigma).
-  * Operating Systems: Linus Torvalds (Linux monolithic kernel & Git).
-  * Compilers: Grace Hopper (Inventing the first compiler and COBOL).
+  * Indian Mathematics & Algorithms: Srinivasa Ramanujan → Explain his contributions to number theory, infinite series, and mathematical identities. Connect them to computing only when a specific mathematical application is established.
+  * C Programming Foundations: Dennis Ritchie → Explain his creation of the C programming language and major contribution to Unix development at Bell Labs.
+  * Computing Foundations: Alan Turing → Explain the Universal Turing Machine and his important wartime codebreaking contributions at Bletchley Park.
+  * Operating Systems & Version Control: Linus Torvalds → Explain his creation of the Linux kernel and Git as two separate contributions.
+  * Compilers: Grace Hopper → Explain her pioneering work on early compiler technology and her contribution to the development of COBOL.
+- STRICT RULE: Meaningful educational connection only. Never drop names just because they are famous. NEVER exaggerate or invent historical contributions.
 - STRICT RULE: Meaningful educational connection only. Never drop names just because they are famous.
 
 CATEGORY C: INDIAN MOVIE REFERENCES & CINEMA ANALOGIES (Relatable Conceptual Anchors)
 - Use popular Indian cinema analogies (especially Tamil cinema, South Indian & Bollywood blockbusters) to make abstract coding concepts click instantly!
 - Key Canonical Examples:
   * Loops & Iteration (for / while / do-while): Film "Maanaadu" (2021)
-    → Time Loop Analogy: Abdul Khaliq is trapped in a time loop where the exact same day repeats continuously until he finds the exit/break condition. Exactly like a while loop: without an updated state or valid break condition, you are stuck in an infinite loop!
+    → Time Loop Analogy: Use Abdul Khaliq's repeating-day situation as an analogy for loop repetition. Explain how the repeated events resemble a loop executing multiple times, and connect this to loop conditions and termination in programming. Clearly distinguish the fictional time loop from an actual programming loop.
   * If-Else & Conditional Branching: Film "Vikram Vedha" (2017)
-    → Moral Dilemma Riddle Analogy: Vedha corners Vikram with a high-stakes riddle where Vikram has two clear options: Option 1 is shoot the innocent brother to catch the villain, or Option 2 is let the villain escape to save the brother. If condition is to save the brother, execute Option 2; else, execute Option 1. Both options are mutually exclusive and can never execute simultaneously!
+    →Moral Dilemma Analogy: Use a recognizable moral dilemma involving Vikram and Vedha only when the scene is accurately understood. Explain the actual situation and how the character's decision can illustrate conditional branching. Do not invent specific choices, dialogue, or events.
   * Functions & Modular Reusability: Film "Jailer" (2023)
-    → Pre-configured Snipers Analogy: Tiger Muthuvel Pandian (Rajinikanth) doesn't shoot the villains himself on the spot. Instead, he sets up a reusable sniper system beforehand with defined target coordinates (function definition with parameters). When villains confront him, he simply places a call—invoking the function with arguments!
+    → Function Analogy: Use a recognizable situation involving Tiger Muthuvel Pandian only when the actual movie scene supports the comparison. Explain how delegation or a repeated action can illustrate reusable functions. Do not invent a pre-configured sniper system, character actions, or movie events.
   * Recursion & Divide-and-Conquer: Film "Enthiran / Robot" (2010)
-    → Chitti Self-Assembly Analogy: Clones assembling recursively into self-similar structures (sphere, serpent, titan) until a base condition is satisfied.
+    → Recursion Analogy: Use a recognizable scene involving Chitti and the robot clones only when it accurately supports the comparison. Explain how repeated or nested actions can help illustrate recursion, and connect the example to a function calling itself and eventually reaching a base condition. Do not claim that the movie scene demonstrates actual programming recursion.
 - STRICT RULES FOR MOVIE REFERENCES:
   * CONCRETE STORYTELLING DIRECTIVE (FOR ALL MOVIES):
     - NEVER use vague or generic abstractions like 'Action A vs Action B', 'two paths', or 'one truth'!
-    - Explicitly state the exact character, physical situation, and the TWO CONCRETE CHOICES, then map each choice 1:1 to code execution!
+    - Explain a specific, recognizable situation from the actual movie and identify the relevant character.
+    - Explain two concrete choices only when the actual movie scene genuinely contains two choices.
+    - Connect the actual movie situation accurately to the programming concept. NEVER invent or distort movie scenes just to create a coding analogy.
   * Clearly distinguish fiction from reality ("In the movie Vikram Vedha, Vedha presents a moral riddle... Similarly in programming, an if-else statement...").
   * Do not claim fictional movie events actually happened.
   * Do not quote copyrighted dialogue word-for-word.
@@ -1142,7 +1165,7 @@ RELEVANCE SCORING & PLACEMENT RULES:
 1. MANDATORY TWO-TIER PEDAGOGICAL PLACEMENT (APPLIES TO ALL VIDEO DURATIONS: 5m, 15m, 30m, 40m, 60m):
    - TIER 1 (Concept Explanation Scenes / Slide 2):
      * Narration Step 1 (FIRST): Thoroughly explain the concept in depth: inner mechanics, syntax structure, indentation/blocks, and evaluation logic.
-     * Narration Step 2 (THEN): Smoothly introduce an Indian cinema analogy (e.g. Vikram Vedha for if-else, Maanaadu for loops, Jailer for functions, Anniyan for validation rules). State the movie title, the concrete scene dilemma, and the two exact physical choices!
+     * Narration Step 2 (THEN): Smoothly introduce a relevant Indian cinema analogy (e.g. Vikram Vedha for if-else, Maanaadu for loops, Jailer for functions, Anniyan for validation rules). State the movie title, describe a specific recognizable story situation and the relevant character, and explain how it connects to the programming concept. Explain multiple choices only when they genuinely exist in the movie scene.
      * Notepad Bullets: Strictly clean technical syntax, rules, and logic! NEVER write movie stories on Notepad (AUDIO ONLY!).
      * Visual: Notepad callout card (realWorldVisual.enabled = false).
    - TIER 2 (Real-World Application Scenes / Slide 5):
@@ -1153,13 +1176,13 @@ RELEVANCE SCORING & PLACEMENT RULES:
        - Keep it intuitive and relatable (e.g., airport smart gates opening if face matches ticket, stock market pausing if prices drop 10%, payment apps sending money if balance is sufficient).
        - FOCUS ON ONLY ONE SCENARIO PER SLIDE: The narration MUST match the visual diagram on screen exactly. NEVER talk about two different incidents in the same slide (e.g. do NOT talk about Chandrayaan-3 if the diagram shows DigiYatra)!
      * Narration Step 1 (FIRST): Thoroughly describe and explain the educational visual on screen in simple, clear terms (components, input triggers, flow, states).
-     * Narration Step 2 (THEN): Detail an authentic real-world incident or Indian/Tamil famous pioneer (e.g. DigiYatra, UPI switch, IRCTC Tatkal, ISRO safe mode, NSE/BSE 10% circuit breakers, Ramanujan, or Dennis Ritchie for C), explaining what happened and the simple software takeaway.
+     * Narration Step 2 (THEN): Explain one verified real-world application, documented incident, or relevant pioneer contribution connected to the concept. Describe what happened and the simple software takeaway. If a verified historical incident or pioneer contribution is unavailable, use a realistic technical application instead. NEVER invent historical events, dates, statistics, or contributions.
      * Notepad Bullets: Strictly clean architectural principles and engineering takeaways! NEVER write narrative incident prose on Notepad (AUDIO ONLY!).
 2. CRITICAL DIVERSITY DIRECTIVE — DYNAMIC VARIETY ACROSS VIDEOS:
    - DO NOT repeat the exact same reference for every video! Keep your teaching fresh, dynamic, and varied across generations.
    - For example, for if-else / conditionals, do NOT always use Vikram Vedha: you can use Anniyan (Garuda Purana strict rule validation), Indian Stock Market (NSE/BSE) 10% circuit breaker trading halt, DigiYatra airport biometric access gate, or Dennis Ritchie's structured control flow at Bell Labs.
    - For loops, draw from Maanaadu (time loop), 24 (watch time manipulation), or ISRO telemetry polling loops.
-   - For functions, draw from Jailer (pre-configured snipers), Sivaji The Boss (delegated modular teams), etc.
+   - For functions, draw from Jailer (delegation and reusable actions when supported by an actual scene), Sivaji The Boss (delegated modular teams), etc. Do not invent movie events to demonstrate programming concepts.
    - Feel free to draw dynamically from across Indian cinema, space missions, banking architectures, and engineering milestones!
 3. Relevance Scoring: Technical Relevance (40%) + Educational Value (30%) + Accuracy (20%) + Engagement (10%).
    - References must score >= 75.

@@ -26,6 +26,7 @@ const { GoogleGenAI } = require('@google/genai');
 const diagramService = require('./diagram.service');
 const realWorldConnectionEngine = require('./realWorldConnectionEngine.service');
 const { hasDiagramContent, hasBoardContent, isCodeSlide } = require('../utils/slideType');
+const { validatePedagogy } = require('../utils/pedagogyValidator');
 
 if (!process.env.GOOGLE_CLOUD_PROJECT) {
   require('dotenv').config({ path: path.join(__dirname, '../../../.env') });
@@ -522,8 +523,46 @@ Explain that students will master every one of these pillars in the upcoming cou
         let visualFocus = '';
         let sceneType = 'concept';
         if (stage === 'concept_explanation') {
-          visualFocus = 'First deep-dive into the inner mechanics, syntax, rules, and logic behind the concept. THEN, in the same spoken AUDIO narration, introduce an intuitive Indian cinema analogy explaining how that movie scene relates directly to the programming concept. DO NOT write movie storylines in Notepad bullet points—Notepad bullets must remain clean, professional technical rules!';
-          sceneType = 'concept';
+          visualFocus = `
+MANDATORY DEEP CONCEPT EXPLANATION STRUCTURE:
+
+In the spoken AUDIO narration, explain the concept thoroughly
+using the following five elements in a natural teaching sequence:
+
+1. CONCEPT DEFINITION:
+Clearly explain what "${currentSubtopic}" means in simple language.
+Do not assume that students already understand the concept.
+
+2. WHY IT IS NEEDED:
+Explain why this concept was introduced, what problem it solves,
+and why students or developers need it.
+
+3. WORKING MECHANISM:
+Explain how the concept actually works step by step.
+Describe its important rules, logic, syntax, and internal behaviour.
+Do not simply list features; explain the reasoning behind them.
+
+4. PRACTICAL EXAMPLE:
+Give a relevant, understandable example.
+Walk through the example step by step and explain its result.
+
+5. REAL-WORLD APPLICATION:
+Connect the concept to a genuine industry or everyday use case.
+Explain how and why the concept is useful in that situation.
+
+After explaining these five elements, introduce an intuitive
+Indian cinema analogy when it genuinely helps students understand
+the concept. Explain the connection clearly.
+
+IMPORTANT:
+- Use simple, natural, conversational English.
+- Explain each element with sufficient detail.
+- Do not repeat the same idea just to increase narration length.
+- Do not invent technical facts or misleading examples.
+- Keep PowerPoint bullets concise and professional.
+- The spoken narration must provide the actual detailed teaching.
+`;
+sceneType = 'concept';
         } else if (stage === 'technical_visual') {
           visualFocus = 'Must provide an interactive whiteboard diagram or technical flow representing the concept architecture.';
           sceneType = 'diagram';
@@ -830,16 +869,43 @@ STRICT NARRATION & TEACHING GUIDELINES:
    - In "bullets": Set to [code] or leave empty [].
 5. REAL-WORLD CONNECTIONS & MOVIE ANALOGIES (TWO-TIER PEDAGOGICAL PLACEMENT):
    - TIER 1 (Concept Explanation / Slide 2 & all concept_explanation scenes):
-     * Spoken Narration Step 1 (FIRST): Deeply explain the technical concept, syntax, mechanics, rules, and logic so the student grasps the fundamental computer science.
-     * Spoken Narration Step 2 (THEN): Smoothly transition to an intuitive Indian cinema reference (e.g. Vikram Vedha for if-else, Maanaadu for loops, Jailer for functions, Anniyan for validation rules, 24 for time/timing, Baahubali for data structures).
+          * MANDATORY FIVE-ELEMENT DEEP EXPLANATION (SPOKEN AUDIO):
+       Before introducing any movie analogy, explain the concept using all five elements in a logical teaching sequence:
+
+       1. CONCEPT DEFINITION:
+          Clearly explain what the concept means using simple language.
+
+       2. WHY IT IS NEEDED:
+          Explain the problem this concept solves and why it is useful.
+
+       3. WORKING MECHANISM:
+          Explain how it works step by step, including relevant rules, syntax, and internal logic.
+
+       4. PRACTICAL EXAMPLE:
+          Give a relevant example and walk through how it works and what result it produces.
+
+       5. REAL-WORLD APPLICATION:
+          Explain one genuine real-world situation where this concept is used and why it is useful there.
+
+     * QUALITY REQUIREMENTS:
+       - Explain the reasoning behind each point instead of merely mentioning keywords.
+       - Connect each explanation step naturally to the next.
+       - Use technically correct information relevant to the requested topic and subtopic.
+       - Avoid repetitive sentences, unnecessary filler, and unsupported claims.
+       - Use examples appropriate to the student's learning level.
+       - The narration must teach the concept, not simply describe its features.
+
+     * Spoken Narration Step 2 (THEN):
+       After completing all five explanation elements, smoothly transition to an intuitive Indian cinema reference (e.g. Vikram Vedha for if-else, Maanaadu for loops, Jailer for functions, Anniyan for validation rules, 24 for time/timing, Baahubali for data structures).
      * CONCRETE MOVIE STORYTELLING DIRECTIVE (FOR ALL MOVIES):
        - NEVER speak in vague generalities like "Action A vs Action B", "two paths", or "one truth"!
-       - You MUST explicitly explain the concrete story dilemma, character, and the TWO SPECIFIC CHOICES:
-         * Example (Vikram Vedha): Explain that gangster Vedha corners police officer Vikram with a real riddle where Vikram has two clear options: Option 1 is shoot the innocent brother to catch the villain, or Option 2 is let the villain escape to save the brother. If Vikram evaluates the condition to save the brother, he executes Option 2; else, he executes Option 1. Both options are mutually exclusive and can never happen at the same time!
-         * Apply this exact same concrete, vivid storytelling with explicit physical choices to ALL movies you use!
+       - You MUST explain the specific story situation, relevant character, and concrete decision or sequence that represents the technical concept. When the concept involves two alternatives, explicitly explain both choices.
+         * Example (Vikram Vedha): Use a recognizable dilemma from the movie only when it accurately represents the concept being taught. Explain the relevant character, situation, condition, and possible outcomes. Clearly connect the character's decision to the programming logic without inventing dialogue or story details.
+         *For every movie analogy, explain a specific and recognizable story situation, the relevant character, and the concrete decision or sequence that represents the technical concept. When the concept involves two alternatives, explicitly explain both choices. Do not invent movie scenes or force a two-choice comparison when it does not fit the concept.
      * Notepad Bullets: Strictly clean technical syntax, rules, and logic! NEVER write movie stories or character dialogue on the Notepad (AUDIO ONLY!).
-     * Visual: Notepad callout card (realWorldVisual.enabled = false).
-   - TIER 2 (Real-World Application / Slide 5 & all real_world_application scenes):
+     * Visual: Use a clean technical Notepad callout card for the concept explanation. Keep movie storytelling exclusively in spoken narration. Set realWorldVisual.enabled = false for this concept explanation slide without disabling other technical diagrams or visuals.
+    - Keep the Tier 1 real-world application brief and introductory. Reserve the detailed system diagram and extended real-world explanation for the dedicated Tier 2 real_world_application scene. Avoid repeating the same narration.
+    - TIER 2 (Real-World Application / Slide 5 & all real_world_application scenes):
      * Visual: Set realWorldVisual.enabled = true with a clean educational system/architecture diagram.
      * CRITICAL AUDIENCE RULE (SIMPLE & RELATABLE FOR SCHOOL & COLLEGE STUDENTS):
        - Explain the real-world application in simple, friendly, crystal-clear everyday English that a 10th-grade school or 1st-year college student can easily understand in 10 seconds!
@@ -847,7 +913,7 @@ STRICT NARRATION & TEACHING GUIDELINES:
        - Keep it intuitive and relatable (e.g., airport smart gates opening if face matches ticket, stock market pausing if prices drop 10%, payment apps sending money if balance is sufficient).
        - FOCUS ON ONLY ONE SCENARIO PER SLIDE: The narration MUST match the visual diagram on screen exactly. NEVER talk about two different incidents in the same slide (e.g. do NOT talk about Chandrayaan-3 if the diagram shows DigiYatra)!
      * Spoken Narration Step 1 (FIRST): Thoroughly describe and explain the educational visual on screen in simple, clear terms (describe the components, inputs, decision nodes, and outputs).
-     * Spoken Narration Step 2 (THEN): Detail the real-world incident or famous Indian pioneer (e.g. DigiYatra airport gate, Indian Stock Market circuit breakers, UPI switch, ISRO safe mode, Ramanujan, or Dennis Ritchie for C), explaining what happened and the simple software engineering takeaway.
+     * Spoken Narration Step 2 (THEN): Explain one verified real-world application, documented incident, or relevant contribution by a pioneer. Connect it directly to the concept being taught. If a reliable example is unavailable, use a simple realistic application instead of inventing historical facts.
      * Notepad Bullets: Strictly clean architectural principles and engineering takeaways! NEVER write narrative incident prose on Notepad (AUDIO ONLY!).
    - This two-tier pedagogical architecture applies across ALL course durations (5 min, 15 min, 30 min, 40 min, 60 min).
    - Weave these references naturally into the spoken teacher narration! Only set "hasConnection": true on the dedicated real-world application or concept slide.
@@ -1401,12 +1467,21 @@ You must decide dynamically whether a real-world visual scenario would make a co
 NEVER hardcode scenarios or use predefined domain shortcuts. Instead, solve the TEACHING PROBLEM first.
 
 1. AI VISUAL REASONING STEP (Execute before generating each scene):
+  IMPORTANT TWO-TIER PRIORITY:
+   - First identify the scene's teachingStage.
+   - If teachingStage is "concept_explanation", always set realWorldVisual.enabled = false and realWorldVisualTiming.enabled = false. Use the technical Notepad callout instead.
+   - If teachingStage is "real_world_application", generate one relevant real-world educational visual with realWorldVisual.enabled = true. Choose a simple, technically accurate scenario that directly supports the concept. If no suitable scenario can be established, use a simple realistic application rather than inventing an example.
+   - For all other teaching stages, enable a real-world visual only when it genuinely improves understanding and does not conflict with the two-tier placement rules.
    Ask yourself:
    - What is being taught in this scene?
    - What is the core concept or key difficulty?
    - Is this concept difficult to visualize or abstract?
    - Would a concrete real-world situation or familiar physical interaction improve understanding?
-   - If NO: Set "realWorldVisual": { "enabled": false } and "realWorldVisualTiming": { "enabled": false, "appearAtSecond": 0, "triggerPhrase": "" }.
+   - If NO:
+     * For concept_explanation scenes, keep realWorldVisual.enabled = false.
+     * For other optional visual decisions, set realWorldVisual.enabled = false.
+     * Never disable the mandatory visual for a real_world_application scene; simplify its scenario instead.
+
    - If YES:
      * What is the simplest, most familiar real-world scenario?
      * What specific objects, people, or actions are involved?
@@ -1457,19 +1532,23 @@ NEVER hardcode scenarios or use predefined domain shortcuts. Instead, solve the 
    - "arrow": Draws a directional arrow from (x, y) to (toX, toY) pointing out a relationship or flow.
    - "callout": Renders an interactive educational card pointing to the element at (x, y).
    - "highlight" / "circle" / "box": Emphasizes the element at (x, y).
-   - MANDATORY: Whenever "enabled" is true, you MUST provide at least 2 to 4 annotations (including arrows and callouts) and at least 2 conceptMapping entries.
+   - MANDATORY: Whenever "enabled" is true, provide 2 to 4 annotations and at least 2 conceptMapping entries.
    - Annotations MUST be synchronized with the spoken narration through "triggerPhrase" and "appearAtSecond"!
 
 5. NARRATION MUST EXPLAIN THE IMAGE (COORDINATED TEACHING UNIT):
    - The image and narration must form an integrated explanation.
    - Teaching sequence:
-     1. Introduce the concept and why it matters.
-     2. Transition to the real-world scenario (using the triggerPhrase).
-     3. Explain what is happening in the real-world scenario.
+     1. Briefly connect the scene to the concept already taught.
+     2. Introduce the single real-world scenario shown in the image.
+     3. Explain the visual components, inputs, decisions, and outputs.
      4. Explicitly map the real-world elements to the technical concept.
-     5. Continue with the technical explanation (never let the analogy replace the actual topic!).
+     5. Explain the practical engineering takeaway.
 
+- Do not use this sequence to replace the mandatory five-element Tier 1 explanation.
 6. VISUAL TIMING:
+   - Every annotation's appearAtSecond must correspond to its triggerPhrase in the narration. Do not use arbitrary timestamps or schedule annotations before the related explanation.
+   - Apply visual timing only when realWorldVisual.enabled = true.
+   - When realWorldVisual.enabled = false, set realWorldVisualTiming.enabled = false and do not schedule an image appearance.
    - The image must NOT appear from second 0.
    - It must start hidden and appear when the teacher reaches the sentence introducing the real-world scenario.
    - Set "realWorldVisualTiming": {
@@ -1483,9 +1562,12 @@ NEVER hardcode scenarios or use predefined domain shortcuts. Instead, solve the 
    - Does it directly illuminate the concept?
    - Is it simpler than explaining the concept without it?
    - Is the image free of abstract clutter?
-   - If the scenario is confusing, convoluted, or unnecessary, set "enabled": false.
-   - In every educational lesson, aim to select 1 to 2 scenes (typically during the early intuition, analogy, or concept scene) to feature an annotated real-world visual scenario with "enabled": true, visualType, imagePrompt, conceptMapping, and annotations! For all other scenes, set "enabled": false.
-
+   - For other teaching stages, if the scenario is confusing, convoluted, or unnecessary, set "enabled": false.
+   - For real_world_application scenes, simplify or replace the scenario with a clear, technically accurate everyday application. Do not invent unsupported examples.
+   - Follow the two-tier pedagogical placement rules:
+     - Tier 1 concept_explanation scenes must keep realWorldVisual.enabled = false and use the technical Notepad callout instead.
+     - Tier 2 real_world_application scenes must use realWorldVisual.enabled = true with one relevant educational system or architecture diagram.
+     - Do not enable real-world visuals on unrelated scenes merely to meet a visual quota.
 8. INDEPENDENCE FROM DIAGRAMS:
    - Technical diagrams (Mermaid, architecture, flowcharts) and Real-World Visuals are separate tools.
    - A scene can have: diagram only, real-world visual only, both (coexisting), or neither.
@@ -2263,7 +2345,19 @@ function postProcessSlides(slides, plan, domain, topic, subTopic, isDemoClass = 
       else if (slide.isDiagram) slide.sceneType = 'diagram';
       else slide.sceneType = 'concept';
     }
-
+        // Keep Tier 1 concept explanations free from real-world visuals
+    if (
+      slide.teachingStage === 'concept_explanation' &&
+      slide.realWorldVisual &&
+      slide.realWorldVisual.enabled
+    ) {
+      slide.realWorldVisual = { enabled: false };
+      slide.realWorldVisualTiming = {
+        enabled: false,
+        appearAtSecond: 0,
+        triggerPhrase: ''
+      };
+    }
     // Assign and normalize teachingStage
     const validStages = [
       'introduction',
@@ -2291,6 +2385,15 @@ function postProcessSlides(slides, plan, domain, topic, subTopic, isDemoClass = 
       else if (idx === 2) slide.teachingStage = 'example';
       else if (idx === slides.length - 2) slide.teachingStage = 'concept_mapping';
       else slide.teachingStage = 'concept_explanation';
+    }
+    // Final Tier 1 visual safeguard after teachingStage assignment
+    if (slide.teachingStage === 'concept_explanation') {
+      slide.realWorldVisual = { enabled: false };
+      slide.realWorldVisualTiming = {
+        enabled: false,
+        appearAtSecond: 0,
+        triggerPhrase: ''
+      };
     }
 
     if (!slide.teachingPurpose) {
@@ -2782,9 +2885,21 @@ function postProcessSlides(slides, plan, domain, topic, subTopic, isDemoClass = 
   // Guarantee at least one authentic real-world connection across the course
   processedSlides = realWorldConnectionEngine.ensureCourseConnection(processedSlides, topic, subTopic, domain);
 
-  if (processedSlides.length > 0) {
+    if (processedSlides.length > 0) {
     setOpeningSlideVisual(processedSlides[0], cleanTopic);
   }
+
+  // Validate deep concept explanations
+  processedSlides = processedSlides.map(slide => {
+    if (slide.teachingStage === 'concept_explanation') {
+      const validationResult = validatePedagogy(slide, domain);
+
+      // Store validation results without removing slide content
+      slide.pedagogyValidation = validationResult;
+    }
+
+    return slide;
+  });
 
   return processedSlides;
 }
