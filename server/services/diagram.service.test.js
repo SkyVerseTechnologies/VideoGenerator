@@ -273,3 +273,70 @@ test('normalization preserves connections, repairs invalid shapes and fills miss
     ['same_2', 'last']
   ]);
 });
+
+test('dense horizontal layouts fit nodes inside the canvas without overlap', () => {
+  const nodes = Array.from({ length: 12 }, (_, index) => ({
+    id: `step_${index + 1}`,
+    label: `Step ${index + 1}`,
+    shape: 'rect'
+  }));
+  const board = diagramService.normalizeDiagramBoard({
+    layout: 'horizontal',
+    nodes,
+    edges: nodes.slice(0, -1).map((node, index) => ({
+      from: node.id,
+      to: nodes[index + 1].id
+    }))
+  });
+  const items = compileBoardLayout(board, 1280, 720, {});
+  const renderedNodes = items.filter(item => item.type === 'node');
+
+  assert.equal(renderedNodes.length, nodes.length);
+  for (const node of renderedNodes) {
+    assert.ok(node.x >= 0 && node.x + node.w <= 1280, `${node.id} fits the canvas width`);
+    assert.ok(node.y >= 0 && node.y + node.h <= 720, `${node.id} fits the canvas height`);
+  }
+  for (let leftIndex = 0; leftIndex < renderedNodes.length; leftIndex++) {
+    for (let rightIndex = leftIndex + 1; rightIndex < renderedNodes.length; rightIndex++) {
+      const left = renderedNodes[leftIndex];
+      const right = renderedNodes[rightIndex];
+      const overlaps = left.x < right.x + right.w && left.x + left.w > right.x &&
+        left.y < right.y + right.h && left.y + left.h > right.y;
+      assert.equal(overlaps, false, `${left.id} does not overlap ${right.id}`);
+    }
+  }
+});
+
+test('routed edge labels use the longest segment for clearer placement', () => {
+  const steps = buildAnimationSteps([{
+    type: 'edge',
+    from: 'branch',
+    to: 'result',
+    label: 'Continue',
+    points: [
+      { x: 200, y: 100 },
+      { x: 205, y: 100 },
+      { x: 205, y: 300 },
+      { x: 405, y: 300 }
+    ],
+    arrow: true
+  }], 500, 400, Board.resolveStyle({}), createRng('routed-edge-label'));
+  const labelMotion = steps[0].cursorMotionAt(0.53);
+
+  assert.equal(labelMotion.from, 'tool');
+  assert.deepEqual(labelMotion.to, { x: 315, y: 288 });
+});
+
+test('Mermaid sanitization removes repeated identical connections and preserves labels', () => {
+  const sanitized = diagramService.sanitizeMermaid([
+    'flowchart LR',
+    '  source[Source] -->|valid| target[Target]',
+    '  source[Source] -->|valid| target[Target]',
+    '  source -->|retry| target'
+  ].join('\n'));
+  const connections = sanitized.split('\n').filter(line => line.includes('-->'));
+
+  assert.equal(connections.length, 2);
+  assert.ok(sanitized.includes('source -->|valid| target'));
+  assert.ok(sanitized.includes('source -->|retry| target'));
+});

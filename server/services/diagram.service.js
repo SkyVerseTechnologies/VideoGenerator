@@ -350,7 +350,9 @@ function sanitizeMermaid(mermaidCode) {
     const cleanLabel = label.replace(/["\\]/g, '').trim();
     safeMermaid += `  ${id}["${cleanLabel}"]\n`;
   }
-  for (const edge of edges) {
+  // Repeated Mermaid statements add visual noise but no new relationship.
+  // Preserve differently labeled or directed connections as distinct edges.
+  for (const edge of new Set(edges)) {
     safeMermaid += `  ${edge}\n`;
   }
   

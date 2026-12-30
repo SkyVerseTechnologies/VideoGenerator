@@ -1697,7 +1697,10 @@
         var hGap = (nodeCount <= 2) ? 40 : (nodeCount === 3 ? 30 : (nodeCount === 4 ? 22 : 16));
         var availableRowW = Math.max(300, canvasW - 80);
         var maxWPerNode = Math.floor((availableRowW - (nodeCount - 1) * hGap) / Math.max(1, nodeCount));
-        computedNodeW = Math.min(220, Math.max(105, maxWPerNode));
+        // Keep a comfortable minimum for ordinary rows, but let crowded
+        // rows shrink enough to stay inside the canvas without overlap.
+        var minNodeW = nodeCount > 8 ? 72 : 105;
+        computedNodeW = Math.min(220, Math.max(minNodeW, maxWPerNode));
         computedNodeH = Math.min(125, Math.max(85, Math.floor(availableH * 0.28)));
       } else if (layout === 'vertical' || layout === 'stack') {
         computedNodeW = Math.min(360, Math.max(220, Math.floor(availableW * 0.70)));
@@ -2049,9 +2052,22 @@
               return { x: it.labelX, y: it.labelY };
             }
             if (Array.isArray(it.points) && it.points.length >= 2) {
+              var longestSegment = 0;
+              var longestLength = -1;
+              for (var pointIndex = 0; pointIndex < it.points.length - 1; pointIndex++) {
+                var segmentDx = it.points[pointIndex + 1].x - it.points[pointIndex].x;
+                var segmentDy = it.points[pointIndex + 1].y - it.points[pointIndex].y;
+                var segmentLength = segmentDx * segmentDx + segmentDy * segmentDy;
+                if (segmentLength >= longestLength) {
+                  longestLength = segmentLength;
+                  longestSegment = pointIndex;
+                }
+              }
+              var segmentStart = it.points[longestSegment];
+              var segmentEnd = it.points[longestSegment + 1];
               return {
-                x: (it.points[0].x + it.points[1].x) / 2 + 10,
-                y: (it.points[0].y + it.points[1].y) / 2 - 12
+                x: (segmentStart.x + segmentEnd.x) / 2 + 10,
+                y: (segmentStart.y + segmentEnd.y) / 2 - 12
               };
             }
             return { x: (it.x1 + it.x2) / 2 + 10, y: (it.y1 + it.y2) / 2 - 10 };
